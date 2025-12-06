@@ -7,11 +7,26 @@ const MenuOrders = () => {
 
 
   const addFood = (foodData: FoodData) => {
-    orderList
+    const onlyTitle = orderList.map(order => order.title);
+
+    if (onlyTitle.includes(foodData.title)) {
+          const newOrderList = orderList.map((order) => {
+            if (foodData.title === order.title) order.count++;
+            return order;
+          });
+          SetOrderList(newOrderList);
+    } else {
+      SetOrderList([...orderList, {title: foodData.title, count: 1, price: foodData.price}])
+    }
   }
+
+  const delFood = (title: string) => {
+    SetOrderList(orderList.filter(order => order.title !== title));
+  }
+
     return (
       <div className="grid grid-cols-[1fr_1fr] gap-3">
-        <OrderList />
+        <OrderList orderList={orderList} delFood={delFood} />
         <Menu addFood={addFood} />
       </div>
     );
